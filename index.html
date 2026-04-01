@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروع تخرج – نظام ذكي لإدارة وقت الشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --deep:    #0b0a1a;
+  --mid:     #1e1b4b;
+  --accent:  #38bdf8;
+  --violet:  #818cf8;
+  --gold:    #fbbf24;
+  --text:    #1e293b;
+  --muted:   #64748b;
+  --bg:      #f8fafc;
+  --border:  #e2e8f0;
+  --white:   #ffffff;
+}
+
+body {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  background: #dde1e7;
+  color: var(--text);
+  direction: rtl;
+}
+
+/* ===== PAGE SHELL ===== */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 14px auto;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+
+/* ===== PRINT OPTIMISATION ===== */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: white; margin: 0; }
+  .page { margin: 0; box-shadow: none; width: 100%; page-break-after: always; }
+  .no-print { display: none; }
+}
+
+/* ══════════════════════════════════
+   COVER PAGE
+══════════════════════════════════ */
+.cover {
+  min-height: 297mm;
+  background: linear-gradient(160deg, #0b0a1a 0%, #1e1b4b 45%, #312e81 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 44px;
+  position: relative;
+  color: var(--white);
+}
+
+/* decorative circles */
+.cover::before {
+  content: '';
+  position: absolute; top: -90px; left: -90px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(56,189,248,.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover::after {
+  content: '';
+  position: absolute; bottom: -120px; right: -80px;
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(129,140,248,.14) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cover-badge {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.07);
+  padding: 5px 22px;
+  border-radius: 30px;
+  font-size: 11.5px;
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  margin-bottom: 26px;
+  position: relative; z-index: 1;
+}
+
+.cover-emoji { font-size: 68px; margin-bottom: 18px; position: relative; z-index: 1; filter: drop-shadow(0 0 24px rgba(56,189,248,.6)); }
+
+.cover-title {
+  font-size: 28px; font-weight: 900;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+  text-shadow: 0 2px 18px rgba(0,0,0,.5);
+}
+.cover-title .hl { color: var(--accent); }
+
+.cover-sub {
+  font-size: 14px; color: rgba(255,255,255,.65);
+  line-height: 1.8; margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+
+.cover-bar {
+  width: 70px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  border-radius: 3px; margin: 0 auto 36px;
+  position: relative; z-index: 1;
+}
+
+/* team list */
+.team-block {
+  position: relative; z-index: 1;
+  margin-bottom: 36px;
+  width: 100%;
+  max-width: 380px;
+}
+.team-label {
+  font-size: 10.5px; letter-spacing: 2px;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 14px;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.team-item {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: rgba(255,255,255,.88);
+  display: flex; align-items: center; gap: 8px;
+}
+.team-item .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+.team-item-full { grid-column: 1 / -1; justify-content: center; }
+
+.cover-meta-row {
+  position: relative; z-index: 1;
+  display: flex; gap: 36px; justify-content: center;
+}
+.cover-meta-item .cv-label { font-size: 10px; color: rgba(255,255,255,.4); letter-spacing: 1px; margin-bottom: 4px; }
+.cover-meta-item .cv-val   { font-size: 13px; color: var(--accent); font-weight: 700; }
+
+/* ══════════════════════════════════
+   INNER PAGE STRUCTURE
+══════════════════════════════════ */
+.inner { min-height: 297mm; display: flex; flex-direction: column; }
+
+.ph {
+  background: linear-gradient(135deg, var(--deep), var(--mid));
+  color: var(--white);
+  padding: 22px 44px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.ph-left .ch-label { font-size: 10px; color: rgba(255,255,255,.4); letter-spacing: 2px; }
+.ph-left .ch-title { font-size: 16px; font-weight: 700; color: var(--accent); margin-top: 3px; }
+.ph-num { font-size: 42px; font-weight: 900; color: rgba(255,255,255,.08); line-height: 1; }
+
+.pc { padding: 28px 44px; flex: 1; }
+
+.pf {
+  padding: 12px 44px;
+  background: #f8f9ff;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════
+   TYPOGRAPHY
+══════════════════════════════════ */
+.sec-title {
+  font-size: 19px; font-weight: 900; color: var(--deep);
+  margin-bottom: 5px; padding-right: 15px; position: relative;
+}
+.sec-title::before {
+  content: '';
+  position: absolute; right: 0; top: 3px;
+  width: 5px; height: 76%;
+  background: linear-gradient(180deg, var(--accent), var(--violet));
+  border-radius: 3px;
+}
+.sec-lead { font-size: 12.5px; color: var(--muted); margin-bottom: 20px; padding-right: 15px; }
+
+p { font-size: 13.5px; line-height: 1.95; color: #2d3a5e; margin-bottom: 12px; text-align: justify; }
+
+/* ══════════════════════════════════
+   COMPONENTS
+══════════════════════════════════ */
+
+/* highlight quote */
+.hbox {
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  border-right: 4px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.hbox p { margin: 0; font-style: italic; font-weight: 700; font-size: 14px; color: #1e2a5e; }
+
+/* stat cards */
+.stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 18px 0; }
+.stat-card {
+  background: linear-gradient(135deg, var(--deep), var(--mid));
+  border-radius: 12px; padding: 18px; text-align: center; color: var(--white);
+}
+.stat-card .sn { font-size: 30px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.stat-card .sd { font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.5; }
+
+/* objective list */
+.obj-list { list-style: none; margin: 14px 0; }
+.obj-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 14px;
+  background: #f8f9ff;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  font-size: 13.5px; line-height: 1.65; color: var(--text);
+}
+.obj-list li .ico { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+/* feature 2-col grid */
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 16px 0; }
+.feat-card {
+  border-radius: 12px; padding: 18px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+.feat-card .fi { font-size: 24px; margin-bottom: 8px; display: block; }
+.feat-card .ft { font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+.feat-card .fp { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+/* phase timeline */
+.timeline { position: relative; margin: 16px 0; padding-right: 18px; }
+.timeline::before {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(180deg, var(--accent), var(--violet), var(--accent));
+  border-radius: 3px;
+}
+.ph-item { position: relative; margin-bottom: 22px; padding-right: 26px; }
+.ph-item::before {
+  content: ''; position: absolute; right: -7px; top: 5px;
+  width: 14px; height: 14px; background: var(--accent); border-radius: 50%;
+  border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--accent);
+}
+.ph-item .pn { font-size: 10px; color: var(--violet); font-weight: 700; letter-spacing: 1px; margin-bottom: 2px; }
+.ph-item .pt { font-size: 14px; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+.ph-item p  { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+/* two-col info */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.ibox { background: #f8f9ff; border-radius: 11px; padding: 16px; border: 1px solid var(--border); }
+.ibox .ib-t { font-size: 13px; font-weight: 700; color: var(--mid); margin-bottom: 9px; display: flex; align-items: center; gap: 7px; }
+.ibox ul { list-style: none; }
+.ibox ul li { font-size: 12.5px; color: #445; padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 7px; }
+.ibox ul li:last-child { border-bottom: none; }
+
+/* algorithm steps */
+.algo { counter-reset: step; list-style: none; margin: 14px 0; }
+.algo li {
+  counter-increment: step;
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 13px; padding: 14px 16px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 1px 6px rgba(0,0,0,.04);
+}
+.algo li::before {
+  content: counter(step);
+  min-width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  color: var(--white); font-weight: 900; font-size: 13px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.algo li .al-t { font-size: 13.5px; font-weight: 700; color: var(--deep); margin-bottom: 3px; }
+.algo li .al-d { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+/* comparison table */
+.cmp-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12.5px; }
+.cmp-table thead tr { background: linear-gradient(135deg, var(--deep), var(--mid)); color: var(--white); }
+.cmp-table th { padding: 10px 12px; font-weight: 700; font-size: 12px; text-align: right; }
+.cmp-table tbody tr:nth-child(even) { background: #f4f6ff; }
+.cmp-table tbody tr:nth-child(odd)  { background: var(--white); }
+.cmp-table td { padding: 9px 12px; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
+}
+.badge-green  { background: #dcfce7; color: #166534; }
+.badge-blue   { background: #dbeafe; color: #1d4ed8; }
+.badge-orange { background: #ffedd5; color: #c2410c; }
+
+/* skills roadmap cards */
+.road-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 16px 0; }
+.road-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.road-card-head {
+  padding: 14px; text-align: center;
+  background: linear-gradient(135deg, var(--deep), var(--mid));
+  color: var(--white);
+}
+.road-card-head .ri { font-size: 26px; margin-bottom: 5px; display: block; }
+.road-card-head .rt { font-size: 13px; font-weight: 700; }
+.road-card-body { padding: 13px; }
+.road-card-body ol { padding-right: 16px; }
+.road-card-body ol li { font-size: 12px; color: var(--muted); padding: 3px 0; line-height: 1.5; }
+
+/* conclusion dark box */
+.conc-box {
+  background: linear-gradient(135deg, var(--deep), #312e81);
+  border-radius: 14px; padding: 26px; color: var(--white);
+  text-align: center; margin: 16px 0;
+}
+.conc-box .ci { font-size: 36px; margin-bottom: 10px; }
+.conc-box .ct { font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.conc-box p { color: rgba(255,255,255,.78); font-size: 13px; margin: 0; text-align: center; }
+
+/* ref list */
+.ref-list { list-style: none; margin: 14px 0; }
+.ref-list li {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text); line-height: 1.7;
+  display: flex; gap: 11px; align-items: flex-start;
+}
+.ref-list li .rn { font-weight: 700; color: var(--violet); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+
+/* separator */
+.sep { width: 100%; height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ═══════════ PAGE 1 – COVER ═══════════ */
+</style>
+</head>
+<body>
+
+<!-- ═══════ COVER ═══════ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-badge">مشروع تخرج · المرحلة الثانوية</div>
+    <div class="cover-emoji">📱⚡</div>
+    <div class="cover-title">
+      نظام ذكي لإدارة وقت الشباب<br>
+      <span class="hl">وتحويل إدمان الجوال إلى إنتاج وربح</span>
+    </div>
+    <div class="cover-sub">دليل تطبيقي شامل · من الوعي إلى الدخل المستقل</div>
+    <div class="cover-bar"></div>
+
+    <div class="team-block">
+      <div class="team-label">فريق العمل</div>
+      <div class="team-grid">
+        <div class="team-item"><span class="dot"></span>أيمن بحر</div>
+        <div class="team-item"><span class="dot"></span>وسام الصليمي</div>
+        <div class="team-item"><span class="dot"></span>خالد القرشي</div>
+        <div class="team-item"><span class="dot"></span>محمد الصليمي</div>
+        <div class="team-item team-item-full"><span class="dot"></span>أنس الزويهري</div>
+      </div>
+    </div>
+
+    <div class="cover-meta-row">
+      <div class="cover-meta-item"><div class="cv-label">التخصص</div><div class="cv-val">التقنية والمجتمع</div></div>
+      <div class="cover-meta-item"><div class="cv-label">المرحلة</div><div class="cv-val">الثانوية العامة</div></div>
+      <div class="cover-meta-item"><div class="cv-label">التاريخ</div><div class="cv-val">شوال 1447 هـ / أبريل 2026 م</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PAGE 2 – المقدمة + مشكلة البحث ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">INTRODUCTION</div><div class="ch-title">المقدمة ومشكلة البحث</div></div>
+    <div class="ph-num">01</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">بداية كل شيء في جيبك</div>
+    <div class="sec-lead">كيف تحوّل الجوال من ثقب أسود يبتلع وقتك إلى محرك يبني مستقبلك</div>
+
+    <p>في العصر الرقمي الذي نعيشه، أصبح الهاتف الذكي يحتل مركز الثقل في حياة الشباب. يقضي الشاب العربي في المتوسط أكثر من ست ساعات يومياً على شاشته — وهو ما يعادل شهراً ونصف كل عام يذوب في التمرير اللانهائي دون أن يترك أثراً حقيقياً. لكن المفارقة الكبرى أن الجهاز ذاته يحمل في داخله كل الأدوات اللازمة لتحقيق الاستقلال المادي وبناء مهنة حقيقية.</p>
+
+    <div class="hbox"><p>« الفرق الوحيد بين شاب يضيع وقته وشاب يبني مستقبله هو معرفة الهدف وانضباط التنفيذ »</p></div>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="sn">6.4<span style="font-size:16px">س</span></div><div class="sd">متوسط استخدام الشباب العربي للجوال يومياً — We Are Social 2025</div></div>
+      <div class="stat-card"><div class="sn">78<span style="font-size:16px">%</span></div><div class="sd">يتحققون من هواتفهم دون سبب واضح كل 10 دقائق</div></div>
+      <div class="stat-card"><div class="sn">3.2<span style="font-size:16px">م$</span></div><div class="sd">حجم سوق العمل الحر في المنطقة العربية 2024</div></div>
+    </div>
+
+    <div class="sep"></div>
+    <div class="sec-title">مشكلة البحث</div>
+    <div class="sec-lead">تشخيص دقيق قبل أي وصفة</div>
+
+    <p>تتمثل المشكلة في الاستخدام غير الواعي للجوال الذي يُفرز حالة من الإشباع الوهمي تُخمد الطموح وتُعطّل بناء المهارات. الخطر الأعمق ليس الوقت المهدر فحسب، بل الشخصية التي تتشكل تدريجياً من عادة التمرير الفارغ.</p>
+
+    <div class="hbox"><p>السؤال المحوري: كيف يمكن بناء منظومة عملية تحوّل الاستخدام العشوائي للجوال إلى تعلّم حقيقي ودخل مستدام؟</p></div>
+
+    <p>يستند هذا البحث إلى مبدأ إعادة التأطير النفسي: لا نطلب من الشباب ترك الجوال، بل نساعدهم على إعادة تعريف علاقتهم به — من علاقة تبعية إلى علاقة توظيف واستثمار.</p>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 1 من 6</span></div>
+</div>
+
+<!-- ═══════ PAGE 3 – الأهداف + الإطار النظري ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">OBJECTIVES & THEORY</div><div class="ch-title">الأهداف والإطار النظري</div></div>
+    <div class="ph-num">02</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">أهداف المشروع الستة</div>
+    <div class="sec-lead">كل هدف قابل للقياس، وكل قياس يُصنع التغيير</div>
+
+    <ul class="obj-list">
+      <li><span class="ico">⏱️</span><div><strong>تقليل وقت الشاشة:</strong> بناء وعي حقيقي بمقدار الوقت المهدر وتحديد أهداف واضحة لتقليصه بشكل تدريجي.</div></li>
+      <li><span class="ico">💡</span><div><strong>رفع الوعي الرقمي:</strong> تمييز الاستخدام الاستهلاكي عن البنّاء، وتحويل المنصات من مصدر تسلية إلى مصدر تعلّم.</div></li>
+      <li><span class="ico">📚</span><div><strong>تحويل الوقت إلى مهارة:</strong> جزء ثابت من وقت الجوال مخصص لاكتساب مهارة جديدة أو إتقان قائمة.</div></li>
+      <li><span class="ico">💰</span><div><strong>توليد دخل رقمي:</strong> تعريف الشباب بمسارات العمل الحر المناسبة لأعمارهم وتمكينهم من الانطلاق فيها.</div></li>
+      <li><span class="ico">🧠</span><div><strong>بناء صحة نفسية رقمية:</strong> وضع حدود صحية مع وسائل التواصل وتقليل التعرض للمحتوى السلبي.</div></li>
+      <li><span class="ico">📊</span><div><strong>قياس التقدم وتعزيزه:</strong> نظام تتبع بسيط يُصنع الثقة بالنفس ويحفز الاستمرار يوماً بعد يوم.</div></li>
+    </ul>
+
+    <div class="sep"></div>
+    <div class="sec-title">لماذا يقع الشباب في فخ الجوال؟</div>
+    <div class="sec-lead">العلم وراء الإدمان الرقمي</div>
+
+    <div class="two-col">
+      <div class="ibox">
+        <div class="ib-t">🧬 ما يحدث في دماغك</div>
+        <ul>
+          <li><span>▸</span> إفراز الدوبامين عند كل إشعار جديد</li>
+          <li><span>▸</span> ضعف تدريجي في القدرة على التركيز</li>
+          <li><span>▸</span> حلقة مكافأة تعزز السلوك الاستهلاكي</li>
+          <li><span>▸</span> تراجع الطموح بسبب الإشباع اللحظي</li>
+        </ul>
+      </div>
+      <div class="ibox">
+        <div class="ib-t">📉 التأثير على الحياة الفعلية</div>
+        <ul>
+          <li><span>▸</span> تراجع التحصيل الدراسي والمهني</li>
+          <li><span>▸</span> اضطرابات النوم وتأخر وقت الخلود</li>
+          <li><span>▸</span> ضعف العلاقات الاجتماعية الحقيقية</li>
+          <li><span>▸</span> انخفاض تقدير الذات نتيجة المقارنة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 2 من 6</span></div>
+</div>
+
+<!-- ═══════ PAGE 4 – النظام الذكي (الخوارزمية) + منصات العمل الحر ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">THE SMART SYSTEM</div><div class="ch-title">النظام الذكي — الخوارزمية التطبيقية</div></div>
+    <div class="ph-num">03</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">الخوارزمية الذكية — سبع خطوات ابدأها غداً</div>
+    <div class="sec-lead">نظام واضح، خطوات محددة، نتيجة قابلة للقياس</div>
+
+    <ol class="algo">
+      <li>
+        <div><div class="al-t">📊 تشخيص الواقع</div><div class="al-d">فعّل تطبيق «Digital Wellbeing» أو «Screen Time» واتركه أسبوعاً بدون تغيير أي شيء. الهدف: معرفة الأرقام الحقيقية قبل اتخاذ أي قرار.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">🎯 حدد هدفاً واحداً فقط</div><div class="al-d">اختر مهارة واحدة تريد تطويرها (تصميم / مونتاج / كتابة). التعدد في البداية يُفشل الجميع. الثبات على هدف واحد لمدة 90 يوماً يُصنع الخبرة.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">🔒 احمِ ساعة الإنتاج</div><div class="al-d">حدد ساعة يومية ثابتة (مثل: من 8 إلى 9 مساءً) وفعّل وضع التركيز. أغلق الإشعارات وأخرج من غرف التلغرام والواتساب في هذا الوقت تحديداً.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">🚧 أعد هيكلة شاشتك الرئيسية</div><div class="al-d">الصفحة الأولى: تطبيقات الإنتاج فقط (يوتيوب للتعلم، Canva، CapCut). الصفحة الثانية: ما تبقى. البيئة تُشكّل السلوك أكثر من الإرادة.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">📈 سجّل إنجاز كل يوم</div><div class="al-d">دقيقتان قبل النوم: اكتب ما أنجزته. التسجيل يُثبّت العادة ويُشعل الرغبة في الاستمرار. استخدم تطبيق Notion أو حتى ورقة على المكتب.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">🏆 كافئ نفسك أسبوعياً</div><div class="al-d">عند الالتزام 5 أيام من 7 على الأقل، امنح نفسك مكافأة صغيرة محددة مسبقاً. المكافأة المتوقعة تُحفز الدماغ أكثر بكثير من الانضباط وحده.</div></div>
+      </li>
+      <li>
+        <div><div class="al-t">🚀 أطلق أول خدمة بعد 60 يوماً</div><div class="al-d">بعد شهرين من التعلم المنتظم، سجّل في منصة عمل حر وأنشئ أول عرض خدمة. السعر ليس المهم — بناء السمعة والثقة هو الهدف الأول.</div></div>
+      </li>
+    </ol>
+
+    <div class="sep"></div>
+    <div class="sec-title">مقارنة منصات العمل الحر</div>
+    <div class="sec-lead">اختر المنصة المناسبة لبدايتك</div>
+
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>المنصة</th>
+          <th>اللغة</th>
+          <th>الرسوم</th>
+          <th>السوق المستهدف</th>
+          <th>الأنسب لـ</th>
+          <th>التقييم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>خمسات</strong></td>
+          <td>عربية</td>
+          <td>20% على كل طلب</td>
+          <td>العرب</td>
+          <td>البداية — تصميم وكتابة</td>
+          <td><span class="badge badge-green">ممتاز للمبتدئ</span></td>
+        </tr>
+        <tr>
+          <td><strong>مستقل</strong></td>
+          <td>عربية</td>
+          <td>10–15%</td>
+          <td>العرب</td>
+          <td>مشاريع متنوعة وبرمجة</td>
+          <td><span class="badge badge-blue">جيد جداً</span></td>
+        </tr>
+        <tr>
+          <td><strong>Fiverr</strong></td>
+          <td>إنجليزية</td>
+          <td>20%</td>
+          <td>عالمي</td>
+          <td>من لديه إنجليزية جيدة</td>
+          <td><span class="badge badge-blue">جيد جداً</span></td>
+        </tr>
+        <tr>
+          <td><strong>Upwork</strong></td>
+          <td>إنجليزية</td>
+          <td>10–20%</td>
+          <td>عالمي</td>
+          <td>المحترفين والمشاريع الكبيرة</td>
+          <td><span class="badge badge-orange">للمتقدمين</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 3 من 6</span></div>
+</div>
+
+<!-- ═══════ PAGE 5 – خارطة طريق المهارات ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">SKILLS ROADMAP</div><div class="ch-title">خارطة طريق المهارات الرقمية</div></div>
+    <div class="ph-num">04</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">ثلاثة مسارات، كل شيء بالجوال فقط</div>
+    <div class="sec-lead">خطوات عملية من الصفر إلى أول مشروع مدفوع — دون حاجة لكمبيوتر أو دورات مدفوعة</div>
+
+    <div class="road-grid">
+      <div class="road-card">
+        <div class="road-card-head"><span class="ri">🎨</span><div class="rt">التصميم الجرافيكي</div></div>
+        <div class="road-card-body">
+          <ol>
+            <li>حمّل Canva وابدأ بقوالب جاهزة</li>
+            <li>تعلم مبادئ الألوان والخطوط (يوتيوب)</li>
+            <li>صمم 10 قطع تدريبية بدون عميل</li>
+            <li>أنشئ حساب خمسات: "تصميم شعار"</li>
+            <li>سعر البداية: 15–30 ريال للشعار</li>
+            <li>بعد 5 طلبات: ارفع السعر تدريجياً</li>
+          </ol>
+        </div>
+      </div>
+      <div class="road-card">
+        <div class="road-card-head"><span class="ri">🎬</span><div class="rt">مونتاج الفيديو</div></div>
+        <div class="road-card-body">
+          <ol>
+            <li>حمّل CapCut — مجاني وقوي جداً</li>
+            <li>تعلم القطع والمؤثرات من يوتيوب</li>
+            <li>حرر 10 فيديوهات لمحتوى تسويقي</li>
+            <li>اعرض خدمة "مونتاج ريلز وتيك توك"</li>
+            <li>سعر البداية: 20–50 ريال للفيديو</li>
+            <li>تطور: اعمل باقات شهرية ثابتة</li>
+          </ol>
+        </div>
+      </div>
+      <div class="road-card">
+        <div class="road-card-head"><span class="ri">✍️</span><div class="rt">كتابة المحتوى</div></div>
+        <div class="road-card-body">
+          <ol>
+            <li>ابدأ بكتابة 300 كلمة يومياً عن أي موضوع</li>
+            <li>تعلم أساسيات SEO من مقالات مجانية</li>
+            <li>أنشئ ملف أعمال (5 مقالات تجريبية)</li>
+            <li>اعرض كتابة وصف منتجات أو تدوينات</li>
+            <li>سعر البداية: 10–20 ريال/100 كلمة</li>
+            <li>تطور: تخصص في مجال واحد</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="hbox"><p>القاعدة الذهبية: أي شخص يمكنه قضاء 60 دقيقة يومياً لمدة 90 يوماً في تطوير مهارة واحدة، سيكون قادراً على تقديمها كخدمة مدفوعة — بدون استثناء.</p></div>
+
+    <div class="sep"></div>
+    <div class="sec-title">كيف تفتح حسابك في خمسات؟</div>
+    <div class="sec-lead">5 خطوات فعلية لا نظرية</div>
+
+    <ul class="obj-list">
+      <li><span class="ico">①</span><div><strong>إنشاء الحساب:</strong> توجه إلى khamsat.com وأنشئ حساباً بالإيميل أو جوجل. أكمل ملفك الشخصي بصورة احترافية وبيوغرافيا واضحة.</div></li>
+      <li><span class="ico">②</span><div><strong>الخدمة الأولى:</strong> اكتب عنواناً جذاباً مثل "أصمم لك شعاراً احترافياً خلال 24 ساعة". وضوح العنوان يزيد معدل الطلبات 3 أضعاف.</div></li>
+      <li><span class="ico">③</span><div><strong>المعرض:</strong> أضف 3 أمثلة من أعمالك التدريبية. لا عميل حقيقي؟ صمم لأعمال وهمية — المهم جودة ما تعرضه.</div></li>
+      <li><span class="ico">④</span><div><strong>التسعير الذكي:</strong> ابدأ بسعر منخفض للحصول على أول 3 تقييمات. التقييمات = عملة المنصة الحقيقية.</div></li>
+      <li><span class="ico">⑤</span><div><strong>الترقية والنمو:</strong> بعد 10 طلبات ناجحة، ارفع السعر، أضف باقات، وطور خدمات جديدة بناءً على ما يطلبه العملاء فعلياً.</div></li>
+    </ul>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 4 من 6</span></div>
+</div>
+
+<!-- ═══════ PAGE 6 – خطة التطبيق + النتائج ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">IMPLEMENTATION & RESULTS</div><div class="ch-title">خطة التطبيق والنتائج المتوقعة</div></div>
+    <div class="ph-num">05</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">الخطة التدريجية — من اليوم الأول إلى الشهر الثالث</div>
+    <div class="sec-lead">تغيير واقعي لا يطلب المستحيل</div>
+
+    <div class="timeline">
+      <div class="ph-item">
+        <div class="pn">الأسبوع 1–2</div>
+        <div class="pt">مرحلة الوعي — اعرف عدوك</div>
+        <p>تثبيت تطبيق تتبع الشاشة وقراءة الأرقام بدون تغيير أي شيء. الهدف: الصدمة الإيجابية من رؤية الحقيقة.</p>
+      </div>
+      <div class="ph-item">
+        <div class="pn">الأسبوع 3–4</div>
+        <div class="pt">مرحلة الضبط — أعد ترتيب محيطك الرقمي</div>
+        <p>إعادة هيكلة شاشة الجوال، تفعيل وضع التركيز، تحديد "ساعة الإنتاج" اليومية وحمايتها.</p>
+      </div>
+      <div class="ph-item">
+        <div class="pn">الشهر الثاني</div>
+        <div class="pt">مرحلة البناء — اختر مهارتك وابدأ التعلم</div>
+        <p>اختيار مسار واحد من خارطة الطريق والبدء فيه 60 دقيقة يومياً. التطبيق والممارسة قبل أي نظرية.</p>
+      </div>
+      <div class="ph-item">
+        <div class="pn">الشهر الثالث</div>
+        <div class="pt">مرحلة الإطلاق — أول خدمة وأول دخل</div>
+        <p>فتح الحساب في منصة العمل الحر، نشر أول خدمة، تقديم أول عرض. الفشل هنا تعلم وليس هزيمة.</p>
+      </div>
+      <div class="ph-item">
+        <div class="pn">ما بعد 90 يوماً</div>
+        <div class="pt">مرحلة التسارع — كل بأثرك</div>
+        <p>توسيع الخدمات، رفع الأسعار، بناء سمعة، وإضافة مهارة ثانية. الدخل الأول هو الدليل الحي أن النظام يعمل.</p>
+      </div>
+    </div>
+
+    <div class="sep"></div>
+    <div class="sec-title">النتائج المتوقعة</div>
+
+    <div class="two-col">
+      <div class="ibox">
+        <div class="ib-t">✅ المستوى الشخصي</div>
+        <ul>
+          <li><span>▸</span> تحسن ملحوظ في النوم والتركيز</li>
+          <li><span>▸</span> ارتفاع مستوى الرضا عن الذات</li>
+          <li><span>▸</span> تقليل القلق من المقارنة بالآخرين</li>
+          <li><span>▸</span> بناء روتين يومي منتج وإحساس بالسيطرة</li>
+        </ul>
+      </div>
+      <div class="ibox">
+        <div class="ib-t">💼 المستوى المهني</div>
+        <ul>
+          <li><span>▸</span> اكتساب مهارة رقمية قابلة للتسويق</li>
+          <li><span>▸</span> بناء محفظة أعمال (Portfolio) مبكرة</li>
+          <li><span>▸</span> تحقيق أول دخل مستقل قبل العشرين</li>
+          <li><span>▸</span> تطوير عقلية المستقل لا الموظف</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="ibox">
+        <div class="ib-t">🏫 توصية للمدارس</div>
+        <ul>
+          <li><span>▸</span> دمج الوعي الرقمي في المناهج</li>
+          <li><span>▸</span> ورش عمل تعريفية بالعمل الحر</li>
+          <li><span>▸</span> تحفيز المبادرات الطلابية التقنية</li>
+        </ul>
+      </div>
+      <div class="ibox">
+        <div class="ib-t">👨‍👩‍👧 توصية للأسرة</div>
+        <ul>
+          <li><span>▸</span> استبدال المنع بالتوجيه الهادف</li>
+          <li><span>▸</span> دعم مسارات تعلم المهارات الرقمية</li>
+          <li><span>▸</span> حوار مفتوح حول أهداف الجوال</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 5 من 6</span></div>
+</div>
+
+<!-- ═══════ PAGE 7 – الخاتمة + المراجع ═══════ -->
+<div class="page inner">
+  <div class="ph">
+    <div class="ph-left"><div class="ch-label">CONCLUSION & REFERENCES</div><div class="ch-title">الخاتمة والمراجع</div></div>
+    <div class="ph-num">06</div>
+  </div>
+  <div class="pc">
+    <div class="sec-title">كلمة أخيرة</div>
+    <div class="sec-lead">ليس الجوال المشكلة — غياب الوضوح هو المشكلة</div>
+
+    <div class="conc-box">
+      <div class="ci">🚀</div>
+      <div class="ct">القرار في يدك — والجوال في جيبك</div>
+      <p>كل ما يحتاجه الشباب لتحويل مسار حياتهم موجود في جيوبهم بالفعل. حين يعرف الإنسان إلى أين يريد الوصول، يتحول كل شيء حوله — بما فيه الجوال — إلى وسيلة للوصول لا عائقاً أمامه. الشاب الذي يبدأ اليوم بساعة إنتاج واحدة سيجد نفسه بعد عام في مكان مختلف تماماً.</p>
+    </div>
+
+    <p>يُقدم هذا المشروع رؤية عملية قابلة للتطبيق من أي شاب في أي مكان. لا يحتاج المرء إلى دورات مدفوعة أو أجهزة متطورة. يحتاج فقط إلى قرار واضح، وخطوة أولى، وصبر على النتائج. المستقبل لا يُبنى بالنوايا، بل بالقرارات اليومية الصغيرة المتراكمة.</p>
+
+    <div class="sep"></div>
+    <div class="sec-title">المراجع والمصادر</div>
+
+    <ul class="ref-list">
+      <li><span class="rn">[1]</span><div>We Are Social & Meltwater (2025). <em>Digital 2025: Global Overview Report.</em> بيانات الاستخدام الرقمي السنوية للمنطقة العربية والعالم. متاح على: datareportal.com</div></li>
+      <li><span class="rn">[2]</span><div>Clear, J. (2018). <em>Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones.</em> Avery Publishing — المرجع الأساسي لعلم بناء العادات وكسر السلوكيات السلبية.</div></li>
+      <li><span class="rn">[3]</span><div>Newport, C. (2019). <em>Digital Minimalism: Choosing a Focused Life in a Noisy World.</em> Portfolio/Penguin — دليل عملي لبناء علاقة صحية ومتوازنة مع التكنولوجيا.</div></li>
+      <li><span class="rn">[4]</span><div>Twenge, J. M. (2023). <em>Generations: The Real Differences Between Gen Z, Millennials, Gen X, Boomers.</em> Atria Books — أحدث دراسة معمّقة حول تأثير التكنولوجيا على سلوك الأجيال.</div></li>
+      <li><span class="rn">[5]</span><div>Harris, T. (2016). <em>How Technology Hijacks People's Minds.</em> مقالة تأسيسية على Medium تُحلّل آليات التصميم الإدماني في التطبيقات الرقمية.</div></li>
+      <li><span class="rn">[6]</span><div>منظمة الصحة العالمية — WHO (2024). <em>تقرير الصحة الرقمية وتوصيات وقت الشاشة للمراهقين.</em> متاح على: who.int/ar</div></li>
+      <li><span class="rn">[7]</span><div>منصة خمسات (2024). <em>تقرير سوق العمل الحر العربي.</em> إحصاءات الطلب على المهارات الرقمية في السوق العربي. متاح على: khamsat.com/blog</div></li>
+      <li><span class="rn">[8]</span><div>Duhigg, C. (2014). <em>The Power of Habit: Why We Do What We Do in Life and Business.</em> Random House — كيف تتشكل العادات وكيف يمكن تغييرها بفهم علمي دقيق.</div></li>
+    </ul>
+  </div>
+  <div class="pf"><span>نظام ذكي لإدارة وقت الشباب</span><span>الصفحة 6 من 6</span></div>
+</div>
+
+</body>
+</html>
